@@ -17,4 +17,4 @@ Use one note per country, named with its ISO3 code (for example, LTU.md). Keep c
 - evidence class decisions and rationale;
 - gaps, access barriers and next action.
 
-Use methodology/research_methodology.md and the CSV schemas as the operating standard. Research notes supplement; they do not replace inventory records.
+Start from ../COUNTRY_RESEARCH_TEMPLATE.md. Use methodology/research_methodology.md and the CSV schemas as the operating standard. Research notes supplement; they do not replace inventory records.
