@@ -1,1 +1,1 @@
-source_id,iso3,title,publisher,url,publication_date,accessed_date,evidence_class,source_type,language,download_format,notes
+source_id,iso3,title,publisher,data_producer,url,publication_date,accessed_date,evidence_class,source_type,primary_secondary,publisher_type,geographic_coverage,language,download_format,checksum,notes
