@@ -4,7 +4,7 @@ Store country-level research notes and source assessments for Asian entries in i
 
 ## File convention
 
-Use one note per country, named with its ISO3 code (for example, JPN.md). Keep country notes in Markdown and use canonical ISO3 values in links and data.
+Use one Markdown note per country, named with its ISO3 code, for example JPN.md (Japan) or IND.md (India).
 
 ## Minimum content
 
