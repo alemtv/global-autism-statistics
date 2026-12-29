@@ -8,7 +8,7 @@
 
 ## 1. Research summary
 
-The Brazilian Institute of Geography and Statistics (IBGE) included an autism-specific item for the first time in the 2022 Demographic Census sample questionnaire. The published preliminary sample estimates identify approximately 2.4 million residents with a reported prior autism diagnosis, equivalent to 1.2% of Brazil's resident population.
+The Brazilian Institute of Geography and Statistics (IBGE) included an autism-specific item for the first time in the 2022 Demographic Census sample questionnaire. The published sample estimate identifies approximately 2.4 million residents with a reported prior autism diagnosis, equivalent to 1.2% of Brazil's resident population. A secondary academic paper reproducing SIDRA Table 10145 reports 2,405,337 people and calculates 1.18%; this exact count is a cross-check lead, not yet an independently retrieved official API value.
 
 The source qualifies provisionally as **Class B**: an official, nationally representative sample survey with an explicit ASD item. The estimate is not a clinical assessment of the population and captures reported prior diagnosis only. It will therefore undercount people who are autistic but have not received a diagnosis or whose diagnosis was not reported by the household informant.
 
@@ -67,7 +67,7 @@ The source labels the sex comparison as sex at birth. The project records this i
 1. **Diagnosed prevalence, not total ASD prevalence.** The item asks about a previous professional diagnosis. It does not screen for undiagnosed autism.
 2. **Informant-reported.** The census interviewer did not clinically verify diagnoses; a household informant answered for residents.
 3. **Sample questionnaire.** The autism item was asked in selected households and estimates were expanded using the sample design; it was not asked in every household.
-4. **Preliminary estimates.** The publication explicitly says estimates were based on preliminary census-sector/weighting areas and may be refined.
+4. **Release vintage.** The original autism publication explicitly labels its estimates preliminary and says they were based on preliminary census-sector/weighting areas. IBGE's current Census 2022 technical page now lists 2026 methodological notes, including Note 04/2026 on expansion of the sample for definitive results. It is not yet established whether the autism-specific SIDRA tables have been recalculated under that definitive process; do not silently relabel the existing autism tables as final.
 5. **Uncertainty.** A confidence interval or standard error was not identified in the extracted headline results. Do not invent one.
 6. **Single-item case definition.** The question does not capture diagnostic criteria, date of diagnosis, severity/support needs, or diagnostic provider specialty.
 
@@ -79,7 +79,7 @@ Completed for this assessment:
 - Reviewed the official IBGE Census 2022 product page, which links the autism tabulations in SIDRA and explicitly labels the publication's results preliminary.
 - Identified SIDRA Table 10145 (sex and age) and Table 10147 (race/colour), including their published variable definitions: resident population, diagnosed resident population, and percentage diagnosed.
 
-Not a completed country-wide source search. The SIDRA tables are part of the same preliminary sample-results release; their existence does not establish that the estimates have been revised or finalized. Search metadata reports the tables as updated on 22 May 2025, but this date was found in a secondary metadata catalogue and has not been independently confirmed from the SIDRA API. The actual SIDRA numerical extracts (including weighted numerator and denominator values) have not yet been downloaded and reconciled against the report. Further search is required for other national administrative sources and any later official revision.
+Not a completed country-wide source search. A secondary academic paper reports the Brazil total from SIDRA Table 10145 as 2,405,337 diagnosed residents out of 203,080,756 residents (1.18%), but the paper's extraction has not yet been independently reproduced from the official SIDRA API. The API endpoint could not be retrieved through the current web-access route, so the exact count remains unverified for project extraction. Separately, IBGE's current Census 2022 technical page lists 2026 methodological notes, including Note 04/2026 on expansion of the sample for definitive results. This is evidence of a newer census-wide sample-expansion methodology, but not proof that autism tables 10145/10147 have been republished with revised values. The official autism product page still describes the autism release as preliminary. The project must verify the SIDRA table vintage and any corresponding definitive autism output before changing the status. Further search is required for other national administrative sources.
 
 ## 5. Evidence decision
 
@@ -91,9 +91,9 @@ Not a completed country-wide source search. The SIDRA tables are part of the sam
 
 ## 6. Next actions
 
-1. Retrieve SIDRA Table 10145 and 10147 through the official API and reconcile population totals, diagnosed counts and percentages with the report.
-2. Verify whether IBGE has released a later/final revision; retain the preliminary release as a distinct version if superseded.
-3. Check technical notes for sample weights, variance estimation, non-response and confidence intervals.
+1. Retrieve SIDRA Table 10145 and 10147 through the official API and reproduce the reported 2,405,337 total, denominator and 1.18% calculation.
+2. Determine whether the 2026 definitive sample-expansion methodology has been applied to the autism-specific SIDRA tables; retain preliminary and definitive vintages separately if both exist.
+3. Check technical notes for sample weights, variance estimation, non-response and confidence intervals, including whether autism-specific coefficients of variation are published.
 4. Complete search of Brazilian health and administrative sources for ASD-specific indicators.
 
 ## 7. Change log
@@ -103,3 +103,4 @@ Not a completed country-wide source search. The SIDRA tables are part of the sam
 | 2026-12-29 | Initial pilot note; first-pass source discovery. |
 | 2026-12-29 | Reviewed IBGE report and interviewer manual; confirmed Class B design and extracted D01 headline/sex/age estimates. |
 | 2026-12-29 | Identified official SIDRA tables 10145 and 10147; confirmed these are tabulations of the same preliminary sample release. Corrected the headline count to the source-supported rounded value of approximately 2.4 million. Exact SIDRA API values and any later revision remain unverified. |
+| 2026-12-29 | Found a secondary academic paper reporting 2,405,337 diagnosed residents (1.18%) from SIDRA 10145, and discovered IBGE's 2026 Note 04/2026 on definitive sample expansion. Neither direct API reproduction nor an autism-specific definitive-table revision has yet been confirmed; both are recorded as verification tasks, not validated data. |
