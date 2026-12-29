@@ -4,7 +4,7 @@ A reproducible research project to discover, document and analyze autism spectru
 
 ## Project status
 
-**Foundation and data-model baseline prepared.** The country inventory and initial CSV contracts are being established. Country-level source discovery and statistical extraction have not yet started.
+**Foundation baseline prepared.** The repository contains the initial research standards, aligned CSV templates and a seeded 195-entry country inventory. Country-level ASD source discovery and statistical extraction have not yet started.
 
 ## Start here
 
@@ -20,12 +20,12 @@ Read these documents in order before adding research data:
 ## First working session
 
 1. Synchronize the repository locally: git pull origin main.
-2. Review the country inventory in inventory/countries.csv.
+2. Review inventory/countries.csv and verify the country names/ISO3 identifiers.
 3. Choose a small, geographically diverse pilot set before scaling research.
 4. For each pilot country, record searches in inventory/research_progress.csv and sources in inventory/sources.csv.
 5. Extract only well-defined observations into the matching observations/D01-D07 CSV.
 6. Keep downloaded original source files in data/raw/ and preserve their provenance.
-7. Do not mark a country E or D until the documented search requirements are met.
+7. Do not mark a country D or E until the documented search requirements are met.
 
 ## Repository layout
 
