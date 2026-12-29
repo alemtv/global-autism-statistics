@@ -127,7 +127,7 @@ The current country-level status remains in countries.csv; do not overwrite the 
 
 All seven files under observations/ use the same schema and field order:
 
-observation_id,source_id,iso3,domain,indicator,indicator_definition,value,unit,numerator,denominator,population,age_group,sex,gender,geography,period_start,period_end,publication_date,diagnostic_definition,measurement_type,uncertainty,lower_bound,upper_bound,education_level,service_type,mortality_basis,source_locator,limitations,extraction_notes
+observation_id,source_id,iso3,domain,indicator,indicator_definition,value,unit,numerator,denominator,population,age_group,sex,gender,geography,period_start,period_end,period_label,diagnostic_definition,measurement_type,uncertainty,lower_bound,upper_bound,education_level,service_type,mortality_basis,source_locator,limitations,extraction_notes
 
 | Field | Meaning |
 |---|---|
@@ -146,8 +146,8 @@ observation_id,source_id,iso3,domain,indicator,indicator_definition,value,unit,n
 | sex | Sex variable as reported by source; never relabel as gender |
 | gender | Gender variable only when source explicitly measures/reports gender |
 | geography | National, region or named subnational geography |
-| period_start, period_end | Observation period boundaries, ISO dates where known |
-| publication_date | Date of publication/release, separate from observation period |
+| period_start, period_end | Observation period boundaries, ISO dates where the source provides sufficient precision |
+| period_label | Original period wording, for example 2020, 2019–2021 or school year 2021/22; preserves source precision and calendar conventions |
 | diagnostic_definition | ICD/DSM version or operational case definition |
 | measurement_type | Controlled measurement type from section 2.3 |
 | uncertainty | Reported confidence interval, standard error or uncertainty description |
@@ -159,7 +159,7 @@ observation_id,source_id,iso3,domain,indicator,indicator_definition,value,unit,n
 | limitations | Known limitations and comparability caveats |
 | extraction_notes | Original wording, conversion notes and analyst notes |
 
-The observations/*.csv files are the structured extraction register: value and unit are the original source-reported values. Do not normalize these fields in place. Store normalized values in data/processed/ with a documented transformation and link back to source_id and observation_id.\n\nDo not populate irrelevant domain-specific fields merely to avoid blanks. Leave them empty.
+The observations/*.csv files are the structured extraction register: value and unit are the original source-reported values. Publication date belongs in inventory/sources.csv and is not duplicated in observation rows. period_label preserves source-reported time wording when exact date boundaries are unavailable. Do not normalize these fields in place. Store normalized values in data/processed/ with a documented transformation and link back to source_id and observation_id.\n\nDo not populate irrelevant domain-specific fields merely to avoid blanks. Leave them empty.
 
 Domain/file mapping:
 - prevalence.csv → D01
