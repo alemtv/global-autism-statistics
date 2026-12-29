@@ -4,7 +4,7 @@ Store country-level research notes and source assessments for African entries in
 
 ## File convention
 
-Use one note per country, named with its ISO3 code, for example LTU.md (example only; ensure the country belongs to this region). Keep country notes in Markdown and use canonical ISO3 values in links and data.
+Use one Markdown note per country, named with its ISO3 code, for example NGA.md (Nigeria) or ZAF.md (South Africa).
 
 ## Minimum content
 
