@@ -1,3 +1,20 @@
 # Oceania research notes
 
-Store country-level research notes and source assessments for countries in this region. Use ISO3 codes in filenames where practical. Record search dates and evidence gaps.
+Store country-level research notes and source assessments for Oceanian entries in inventory/countries.csv.
+
+## File convention
+
+Use one Markdown note per country, named with its ISO3 code, for example AUS.md (Australia), NZL.md (New Zealand) or FJI.md (Fiji).
+
+## Minimum content
+
+- country name and ISO3;
+- research status and last reviewed date;
+- institutions and portals searched;
+- search terms, languages and filters;
+- candidate sources with source IDs and canonical URLs;
+- assessment of ASD specificity, coverage, representativeness and definitions;
+- evidence class decisions and rationale;
+- gaps, access barriers and next action.
+
+Use methodology/research_methodology.md and the CSV schemas as the operating standard. Research notes supplement; they do not replace inventory records.
