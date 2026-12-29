@@ -104,3 +104,8 @@ Not a completed country-wide source search. A secondary academic paper reports t
 | 2026-12-29 | Reviewed IBGE report and interviewer manual; confirmed Class B design and extracted D01 headline/sex/age estimates. |
 | 2026-12-29 | Identified official SIDRA tables 10145 and 10147; confirmed these are tabulations of the same preliminary sample release. Corrected the headline count to the source-supported rounded value of approximately 2.4 million. Exact SIDRA API values and any later revision remain unverified. |
 | 2026-12-29 | Found a secondary academic paper reporting 2,405,337 diagnosed residents (1.18%) from SIDRA 10145, and discovered IBGE's 2026 Note 04/2026 on definitive sample expansion. Neither direct API reproduction nor an autism-specific definitive-table revision has yet been confirmed; both are recorded as verification tasks, not validated data. |
+
+
+## 8. Reproducible SIDRA extraction
+
+The local extraction and validation workflow is documented in [the Brazil SIDRA runbook](../../scripts/extraction/BRAZIL_SIDRA_RUNBOOK.md). It retrieves Tables 10145 and 10147, preserves timestamped raw JSON responses, generates CSV extracts and validates the arithmetic relationship between population, diagnosed count and diagnosed percentage. The scripts have not yet been run against the live API; no new observation values are validated.
