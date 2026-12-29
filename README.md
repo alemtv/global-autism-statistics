@@ -16,6 +16,8 @@ Read these documents in order before adding research data:
 4. [Source classification](methodology/source_classification.md) — A–E evidence classification.
 5. [Data dictionary](methodology/data_dictionary.md) — authoritative CSV schemas and controlled vocabularies.
 6. [Quality framework](methodology/quality_framework.md) — validation and comparability rules.
+7. [Country research note template](research/COUNTRY_RESEARCH_TEMPLATE.md) — standard country-level research record.
+8. [Contributing guide](CONTRIBUTING.md) — contribution and data-handling rules.
 
 ## First working session
 
