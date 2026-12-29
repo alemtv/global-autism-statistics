@@ -1,6 +1,6 @@
 # Global Autism Statistics — Project Plan
 
-**Version:** 1.1  
+**Version:** 1.2  
 **Last updated:** 2026-12-29  
 **Status:** Foundation baseline
 
@@ -87,10 +87,11 @@ The Data Dictionary is authoritative for CSV schemas. Do not add columns ad hoc;
 - [x] Define controlled vocabularies and common observation schema.
 - [x] Create initial CSV templates.
 - [x] Separate raw, processed and validated data layers.
-- [ ] Populate and validate the 195-entry country inventory.
+- [x] Seed the 195-entry country inventory with ISO3 identifiers.
+- [ ] Independently validate the country inventory against the UN membership and ISO reference lists.
 - [ ] Add automated schema validation.
 
-**Exit criteria:** all templates match the Data Dictionary and pass automated structural checks.
+**Exit criteria:** all templates match the Data Dictionary and pass automated structural checks; country identifiers are validated.
 
 ### Phase 3 — Global source discovery
 
