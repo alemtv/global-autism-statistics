@@ -1,1 +1,1 @@
-iso3,country_name,research_status,last_reviewed,institutions_checked,search_notes,source_ids,next_action
+research_activity_id,iso3,review_date,researcher,activity_type,institution_or_portal,search_terms,filters,outcome,source_ids,notes,next_action
