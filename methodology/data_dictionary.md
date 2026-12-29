@@ -137,7 +137,7 @@ observation_id,source_id,iso3,domain,indicator,indicator_definition,value,unit,n
 | domain | D01–D07; must match the file |
 | indicator | Concise indicator name |
 | indicator_definition | Operational meaning, including denominator/age basis if relevant |
-| value | Value exactly as reported or explicitly normalized value according to documented convention |
+| value | Value exactly as reported in the source; normalization belongs in processed data |
 | unit | Count, percent, per_1000, per_10000, per_100000, years, etc.; preserve original unit in extraction notes if normalized |
 | numerator | Numerator, if reported |
 | denominator | Denominator, if reported |
@@ -159,7 +159,7 @@ observation_id,source_id,iso3,domain,indicator,indicator_definition,value,unit,n
 | limitations | Known limitations and comparability caveats |
 | extraction_notes | Original wording, conversion notes and analyst notes |
 
-Do not populate irrelevant domain-specific fields merely to avoid blanks. Leave them empty.
+The observations/*.csv files are the structured extraction register: value and unit are the original source-reported values. Do not normalize these fields in place. Store normalized values in data/processed/ with a documented transformation and link back to source_id and observation_id.\n\nDo not populate irrelevant domain-specific fields merely to avoid blanks. Leave them empty.
 
 Domain/file mapping:
 - prevalence.csv → D01
@@ -189,7 +189,7 @@ IDs must remain stable after sorting or inserting records. Do not reuse retired 
 - UTF-8 encoding; comma-delimited CSV; one header row; LF line endings.
 - Dates use ISO YYYY-MM-DD where the source provides sufficient precision.
 - Do not invent a day or month for year-only data; preserve year precision in notes or use an explicitly documented convention.
-- Preserve the original value and unit in extraction_notes whenever normalized values are stored.
+- Preserve the original value and unit in the observation register. Processed outputs must retain a link to the original observation and document any conversion.
 - Do not calculate rates without a defensible numerator, denominator and matching population/time coverage.
 - Do not conflate diagnosis counts, prevalence, school counts, service caseloads and modeled estimates.
 - Do not silently deduplicate conflicting observations.
