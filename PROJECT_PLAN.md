@@ -1,123 +1,133 @@
 # Global Autism Statistics — Project Plan
 
-**Version:** 1.0  
+**Version:** 1.1  
 **Last updated:** 2026-12-29  
-**Status:** Foundation
+**Status:** Foundation baseline
 
-## 1. Project objective
+## 1. Objective
 
 Build a traceable, maintainable global dataset of official autism spectrum disorder (ASD) statistics and clearly distinguished authoritative estimates.
 
-The project will document what each country measures, how it measures it, which populations and periods are covered, and where the underlying evidence can be verified. It will not assume that statistics from different countries are directly comparable.
+The project documents what each country measures, how it is measured, which populations and periods are covered, and where the evidence can be verified. It does not assume statistics from different countries are directly comparable.
 
-## 2. Geographic scope
+## 2. Scope
 
-The initial country inventory covers:
+- 193 United Nations Member States.
+- The Holy See.
+- The State of Palestine.
+- Total: 195 country-level entries.
+- Country key: ISO 3166-1 alpha-3 (ISO3).
 
-- 193 United Nations member states;
-- the Holy See;
-- the State of Palestine.
+Research domains:
+- D01 — Prevalence (initial priority).
+- D02 — Demographics.
+- D03 — Diagnosis.
+- D04 — Education.
+- D05 — Healthcare.
+- D06 — Mortality.
+- D07 — Trends.
 
-**Total: 195 country-level entries.**
+The detailed inclusion rules and indicator boundaries are defined in methodology/research_scope.md. Do not redefine them in country notes or scripts.
 
-Use ISO 3166-1 alpha-3 codes as stable country identifiers. Document any exceptional territorial or jurisdictional treatment explicitly.
+## 3. Evidence and research model
 
-## 3. Research domains
+Keep four concepts separate:
 
-| ID | Domain | Examples of indicators |
-|---|---|---|
-| D01 | Prevalence | Diagnosed ASD prevalence, survey-based prevalence, age-specific prevalence |
-| D02 | Demographics | Age and sex distribution, population characteristics |
-| D03 | Diagnosis | Diagnoses, age at diagnosis, diagnostic pathways |
-| D04 | Education | ASD identification and support in education systems |
-| D05 | Healthcare | Service use, treatment and support access |
-| D06 | Mortality | Mortality statistics where ASD is explicitly identified and methodology is clear |
-| D07 | Trends | Changes over time, repeated surveys and administrative series |
+1. **Source evidence class:** A, B or C assigned to qualifying national sources.
+2. **Country evidence outcome:** D or E only after a documented search when no national ASD-specific statistic is identified; see source_classification.md.
+3. **Research status:** progress of the search and assessment; see data_dictionary.md.
+4. **Quality/comparability:** descriptive flags and comparison disposition; see quality_framework.md.
 
-D01 (prevalence) is the first research priority. Other domains should be added only when reliable, explicitly ASD-specific evidence is available.
+A country may have multiple A/B/C sources. D and E must not be used for incomplete research. A source may be academic/secondary while documenting an official dataset; preserve both the publication role and original data producer.
 
-## 4. Source classification
-
-Classify evidence at the source level. A country may have multiple source types.
-
-- **A — National administrative data or register:** national diagnosis, health, disability or other administrative system with an explicit ASD indicator.
-- **B — Nationally representative official survey:** an official population survey that explicitly identifies ASD and documents its method.
-- **C — Official subnational, school or service data:** official evidence that is not nationally representative.
-- **D — International modeled estimates only:** modeled estimates from an international organization, without an identified national ASD-specific statistic.
-- **E — No reliable official ASD-specific statistic found:** use only after a documented search has been completed.
-
-Do not classify a country as E merely because it has not yet been researched. Track research status separately from evidence classification.
-
-## 5. Research principles
+## 4. Research and data principles
 
 1. Prefer primary sources from national statistical offices, ministries, public health agencies and official registries.
 2. Use international organizations for harmonized or modeled estimates, clearly distinguished from national observations.
-3. Preserve the original source URL, title, publisher, publication date and access date.
-4. Record the indicator definition, numerator, denominator, population coverage, age range, geography, observation period and collection method whenever available.
-5. Distinguish diagnosed prevalence, administrative counts, survey estimates and modeled estimates. Never merge them into one undifferentiated measure.
-6. Do not treat general disability, developmental disability or special-education counts as ASD statistics unless ASD is explicitly identifiable.
-7. Preserve source values and units. Normalization must not overwrite raw evidence.
-8. Do not rank countries by prevalence until comparability limitations have been assessed and documented.
-9. Record negative search results and unresolved questions so that evidence gaps are auditable.
+3. Preserve original source URL, title, publisher, data producer, publication date and access date.
+4. Record indicator definition, numerator, denominator, population coverage, age range, geography, observation period and collection method where available.
+5. Distinguish diagnosed prevalence, administrative counts, survey estimates, modeled estimates and service/school caseloads.
+6. Do not treat general disability, intellectual disability, developmental disability or special-education counts as ASD statistics unless ASD is explicitly identifiable.
+7. Preserve source values and units; normalization must not overwrite raw evidence.
+8. Do not rank countries by prevalence before comparability has been assessed.
+9. Record negative search results and unresolved questions so evidence gaps are auditable.
 10. Keep personal or identifiable health data out of the repository. Store only public, aggregated evidence and metadata.
+
+## 5. Repository architecture
+
+- methodology/ — project scope, research procedure, evidence classification, data dictionary and quality framework.
+- inventory/countries.csv — canonical country register and latest research status.
+- inventory/sources.csv — source catalog.
+- inventory/research_progress.csv — append-only search/review activity log.
+- data/raw/ — immutable original files and extracts.
+- data/processed/ — normalized intermediate data and transformations.
+- data/validated/ — records passing documented validation.
+- observations/ — seven domain-specific CSVs with a common schema.
+- research/ — country-level research notes grouped by region.
+- scripts/ — extraction, validation and analysis code.
+- reports/ — reproducible regional, global and quality outputs.
+
+The Data Dictionary is authoritative for CSV schemas. Do not add columns ad hoc; update the dictionary and all affected templates together.
 
 ## 6. Implementation roadmap
 
 ### Phase 1 — Project foundation
 
-- [x] Confirm GitHub repository and local repository relationship.
-- [ ] Add project plan and research methodology documents.
-- [ ] Define repository conventions, contribution workflow and licensing.
-- [ ] Establish a reproducible research log.
+- [x] Create the public GitHub repository and initial documentation structure.
+- [x] Define research scope and country coverage.
+- [x] Define research methodology and source classification.
+- [x] Define initial data dictionary and quality framework.
+- [ ] Document license, contribution workflow and citation policy.
 
-**Exit criteria:** repository structure and research rules are documented.
+**Exit criteria:** project scope, operating procedure and governance are documented.
 
 ### Phase 2 — Data model and repository structure
 
-- [ ] Define country, source, observation and research-progress schemas.
-- [ ] Define controlled vocabularies for indicators, evidence classes, methods and population coverage.
-- [ ] Create initial CSV templates and a data dictionary.
-- [ ] Separate raw, processed and validated data.
+- [x] Define country, source, research activity and observation entities.
+- [x] Define controlled vocabularies and common observation schema.
+- [x] Create initial CSV templates.
+- [x] Separate raw, processed and validated data layers.
+- [ ] Populate and validate the 195-entry country inventory.
+- [ ] Add automated schema validation.
 
-**Exit criteria:** schemas are documented and machine-readable templates pass basic validation.
+**Exit criteria:** all templates match the Data Dictionary and pass automated structural checks.
 
 ### Phase 3 — Global source discovery
 
-- [ ] Create the 195-entry country inventory.
-- [ ] Identify national statistical, health and education institutions for each country.
-- [ ] Record candidate sources and source URLs.
-- [ ] Track research status independently from evidence classification.
+- [ ] Identify national statistical, health, education and public health institutions.
+- [ ] Record candidate sources with canonical URLs and provenance.
+- [ ] Track search status independently from evidence classification.
+- [ ] Pilot the search log on a geographically diverse sample.
 
-**Exit criteria:** every country has an inventory record and a transparent research status.
+**Exit criteria:** every country has a documented source-discovery status and reproducible search trail.
 
 ### Phase 4 — Country-level research
 
 - [ ] Research countries systematically by region.
 - [ ] Prioritize D01 prevalence evidence.
-- [ ] Classify each located source and document its limitations.
-- [ ] Record search date, queries or institutions checked, and unresolved gaps.
+- [ ] Classify each located source and document limitations.
 - [ ] Review evidence classifications before assigning D or E.
 
-**Exit criteria:** each country has a documented evidence assessment, including explicit unknown or incomplete status where appropriate.
+**Exit criteria:** each completed country assessment has a documented search, reviewed candidate sources, evidence classification where applicable and explicit unresolved gaps.
 
 ### Phase 5 — Data extraction and normalization
 
 - [ ] Extract observations without changing source values.
 - [ ] Normalize units, dates, age groups and geographic identifiers in separate fields.
 - [ ] Preserve diagnostic definitions and source methodology.
-- [ ] Link every observation to one or more source records.
+- [ ] Link every observation to source records and source locators.
 
-**Exit criteria:** every published observation is traceable to its source and has the required metadata or an explicit missing-value reason.
+**Exit criteria:** every observation is traceable and has required metadata or explicit missingness.
 
 ### Phase 6 — Validation and quality assurance
 
-- [ ] Validate schemas, ISO codes, required fields and data types.
+- [ ] Validate schemas, ISO3 codes, required fields and data types.
 - [ ] Check numerator/denominator consistency and unit conversions.
 - [ ] Detect duplicate, conflicting and implausible records.
 - [ ] Review source authority, representativeness and temporal coverage.
-- [ ] Assign documented quality flags; do not silently discard conflicts.
+- [ ] Assign documented quality flags and comparability dispositions.
 
-**Exit criteria:** automated checks pass and material limitations are documented.
+**Exit criteria:** automated checks pass; material limitations and unresolved conflicts are documented.
 
 ### Phase 7 — Analysis
 
@@ -135,7 +145,7 @@ Do not classify a country as E merely because it has not yet been researched. Tr
 - [ ] Publish country profiles and methodological notes.
 - [ ] Include limitations and data provenance in every report.
 
-**Exit criteria:** reports can be independently traced to validated observations and sources.
+**Exit criteria:** reports can be traced to validated observations and sources.
 
 ### Phase 9 — Maintenance
 
@@ -146,94 +156,11 @@ Do not classify a country as E merely because it has not yet been researched. Tr
 
 **Exit criteria:** updates are reproducible, reviewed and versioned.
 
-## 7. Initial repository layout
-
-```text
-global-autism-statistics/
-├── README.md
-├── PROJECT_PLAN.md
-├── methodology/
-│   ├── research_scope.md
-│   ├── research_methodology.md
-│   ├── source_classification.md
-│   ├── data_dictionary.md
-│   └── quality_framework.md
-├── inventory/
-│   ├── countries.csv
-│   ├── sources.csv
-│   └── research_progress.csv
-├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── validated/
-├── observations/
-│   ├── prevalence.csv
-│   ├── demographics.csv
-│   ├── diagnosis.csv
-│   ├── education.csv
-│   ├── healthcare.csv
-│   ├── mortality.csv
-│   └── trends.csv
-├── research/
-│   ├── africa/
-│   ├── asia/
-│   ├── europe/
-│   ├── north_america/
-│   ├── south_america/
-│   └── oceania/
-├── scripts/
-│   ├── extraction/
-│   ├── validation/
-│   └── analysis/
-└── reports/
-    ├── regional/
-    ├── global/
-    └── data_quality/
-```
-
-This is a target structure, not a requirement to create every directory immediately. Add files when their schemas and purpose are defined.
-
-## 8. Core data entities
-
-At minimum, the data model should distinguish:
-
-- **Country:** ISO3 code, canonical name and relevant jurisdiction notes.
-- **Source:** publisher, title, URL, source type, publication date, access date and source classification.
-- **Observation:** indicator, value, unit, numerator, denominator, population, age range, sex, geography and observation period.
-- **Methodology:** diagnostic definition, case ascertainment, sampling or administrative method, representativeness and limitations.
-- **Research status:** status, last reviewed date, researcher notes and next action.
-
-A source may support multiple observations; an observation may require multiple source references. Avoid embedding source metadata redundantly in every observation.
-
-## 9. Quality and comparability rules
-
-Every observation should be assessed for:
-
-- **Authority:** who produced the evidence?
-- **Specificity:** does it explicitly measure ASD?
-- **Coverage:** national, subnational or selected population?
-- **Representativeness:** population-based, administrative coverage or selected sample?
-- **Definition:** which diagnostic criteria or operational definition were used?
-- **Time:** what period does the observation describe?
-- **Denominator:** is the population at risk or reference population defined?
-- **Reproducibility:** can the value and method be verified from the cited source?
-
-Use explicit missingness states (for example: not searched, searched/no source found, source inaccessible, data not published, not applicable). Do not encode all missing values as zero or as evidence class E.
-
-## 10. Immediate next steps
-
-1. Add the research scope and source-classification documents.
-2. Define the CSV schemas and data dictionary before collecting large volumes of observations.
-3. Generate and validate the 195-country inventory.
-4. Pilot the research workflow on a small, diverse set of countries before scaling it globally.
-5. Review the pilot and refine the methodology before full country-by-country research.
-
-## 11. Definition of done
+## 7. Definition of done
 
 The project is successful when:
-
 - every country in scope has a documented research status;
-- every observation has traceable provenance and clear definitions;
+- every observation has traceable provenance and a clear definition;
 - raw evidence is preserved separately from normalized data;
 - evidence classes and missingness are applied consistently;
 - validation and analysis can be rerun from versioned inputs;
