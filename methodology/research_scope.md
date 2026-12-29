@@ -144,3 +144,13 @@ Unless separately approved, the project does not:
 - treat school enrollment or service utilization as population prevalence;
 - generate independent epidemiological estimates from incomplete data;
 - claim direct cross-country comparability where definitions or methods differ.
+
+
+## 12. Geographic scope references
+
+The 193-member count is based on the United Nations' current Member States list. The Holy See and the State of Palestine are included as the two UN non-member observer states.
+
+- UN Member States: https://www.un.org/about-us/member-states
+- UN overview identifying the 193 Member States and two observer states: https://www.un.org/en/model-united-nations/un-glance
+
+The country inventory uses ISO3 identifiers. Country names are project display labels; ISO3 is the stable join key. Review names and membership against the official references when the inventory is independently validated.
