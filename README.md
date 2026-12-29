@@ -23,7 +23,7 @@ Read these documents in order before adding research data:
 2. Review inventory/countries.csv and verify the country names/ISO3 identifiers.
 3. Choose a small, geographically diverse pilot set before scaling research.
 4. For each pilot country, record searches in inventory/research_progress.csv and sources in inventory/sources.csv.
-5. Extract only well-defined observations into the matching observations/D01-D07 CSV.
+5. Extract only well-defined observations into the matching domain CSV under observations/ (prevalence.csv, demographics.csv, diagnosis.csv, education.csv, healthcare.csv, mortality.csv or trends.csv).
 6. Keep downloaded original source files in data/raw/ and preserve their provenance.
 7. Do not mark a country D or E until the documented search requirements are met.
 
